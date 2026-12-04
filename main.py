@@ -44,6 +44,12 @@ import sys
 def main():
     text = STORY
     assert 1 <= len(text) <= 1000, f"gate: {len(text)} chars, must be 1-1000"
+    # The gate counts characters, but the leaderboard tie-break counts bytes:
+    # keep the byte length inside the cap too, so the entry can never fail on
+    # a multi-byte character slipping past the char check.
+    assert len(text.encode("utf-8")) <= 1000, (
+        f"gate: {len(text.encode('utf-8'))} bytes, must be 1-1000"
+    )
     assert text == text.strip(), "gate: no leading/trailing whitespace"
     out = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     os.makedirs(os.path.dirname(out), exist_ok=True)
